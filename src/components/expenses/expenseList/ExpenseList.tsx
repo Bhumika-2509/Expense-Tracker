@@ -12,7 +12,7 @@ export default function ExpenseList({
   onDelete,
 }: ExpenseListProps) {
   return (
-    <section className="rounded-2xl border border-[#e9e8f1] bg-white p-6 shadow-sm sm:p-7">
+    <section className="max-h-[400px] overflow-y-auto rounded-2xl border border-[#e9e8f1] bg-white p-6 shadow-sm sm:p-7">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-[#17172b]">

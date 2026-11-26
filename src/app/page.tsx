@@ -1,7 +1,6 @@
 import ExpenseSummary from "@/components/dashboard/ExpenseSummary";
-import ExpenseForm from "@/components/expenses/addExpense/ExpenseForm";
 import ExpenseList from "@/components/expenses/expenseList/ExpenseList";
-
+import { ChartNoAxesCombined } from "lucide-react";
 import {
   addExpense,
   deleteExpense,
@@ -25,9 +24,8 @@ export default async function Home() {
         <header className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-xl">
-                💰
-              </div>
+
+              <ChartNoAxesCombined strokeWidth={3} color="orange" size={25} />
 
               <h1 className="text-2xl font-bold tracking-tight text-[#17172b] sm:text-3xl">
                 Expense Tracker
@@ -52,8 +50,6 @@ export default async function Home() {
             expenseCount={expenses.length}
           />
         </div>
-
-        {/* Main Content */}
 
         {/* Main Content */}
         <div className="space-y-5">

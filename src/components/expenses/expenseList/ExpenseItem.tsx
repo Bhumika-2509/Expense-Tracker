@@ -4,6 +4,7 @@
 import { useState } from "react";
 import type { Expense } from "@/types/expense";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import { Utensils, ShoppingCart, Car, Clapperboard, Pill, Lightbulb, NotebookText, Pin } from "lucide-react";
 
 interface ExpenseItemProps {
   expense: Expense;
@@ -21,15 +22,50 @@ const categoryStyles: Record<string, string> = {
   Other: "bg-gray-100 text-gray-600",
 };
 
-const categoryIcons: Record<string, string> = {
-  "Food & Dining": "🍽️",
-  Shopping: "🛍️",
-  Transportation: "🚕",
-  Entertainment: "🎬",
-  Health: "💊",
-  Education: "📚",
-  "Bills & Utilities": "💡",
-  Other: "📌",
+const categoryIcons: Record<
+  string,
+  { icon: React.ElementType; bg: string; color: string }
+> = {
+  "Food & Dining": {
+    icon: Utensils,
+    bg: "bg-orange-100",
+    color: "text-orange-600",
+  },
+  Shopping: {
+    icon: ShoppingCart,
+    bg: "bg-pink-100",
+    color: "text-pink-600",
+  },
+  Transportation: {
+    icon: Car,
+    bg: "bg-blue-100",
+    color: "text-blue-600",
+  },
+  Entertainment: {
+    icon: Clapperboard,
+    bg: "bg-purple-100",
+    color: "text-purple-600",
+  },
+  Health: {
+    icon: Pill,
+    bg: "bg-red-100",
+    color: "text-red-600",
+  },
+  Education: {
+    icon: NotebookText,
+    bg: "bg-indigo-100",
+    color: "text-indigo-600",
+  },
+  "Bills & Utilities": {
+    icon: Lightbulb,
+    bg: "bg-yellow-100",
+    color: "text-yellow-600",
+  },
+  Other: {
+    icon: Pin,
+    bg: "bg-gray-100",
+    color: "text-gray-600",
+  },
 };
 
 export default function ExpenseItem({
@@ -55,17 +91,22 @@ export default function ExpenseItem({
       setIsDeleting(false);
     }
   };
+  const category = categoryIcons[expense.category] || categoryIcons.Other;
+  const Icon = category.icon;
 
   return (
     <div className="group rounded-xl border border-[#eeeef4] bg-white p-4 transition hover:border-indigo-100 hover:shadow-md">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5f4fc] text-xl">
-            {categoryIcons[expense.category] || "📌"}
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${category.bg} ${category.color}`}
+          >
+            <Icon size={21} strokeWidth={1.8} />
           </div>
 
+
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-semibold text-[#25253b]">
+            <h3 className="break-words text-sm font-semibold text-[#25253b] sm:line-clamp-1">
               {expense.description}
             </h3>
 
